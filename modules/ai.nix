@@ -36,7 +36,7 @@ in {
         };
         home-manager.sharedModules = [({config, lib, pkgs, ...}: {
             home.persistence."/persist".directories = [
-                "${config.xdg.configHome}/pi/agent"
+                ".config/pi/agent"
             ];
             programs.zsh.shellAliases = {
                 "env-zhipu" = "/usr/bin/env $(< ${config.age.secrets."aikeys.env".path})";
@@ -105,12 +105,17 @@ in {
                       Syntax: nix run nixpkgs#<package> -- <args>  (Example: nix run nixpkgs#curl -- -I google.com)
                     - **UNFREE EXEMPTION:** If running an unfree/proprietary package via Nix, you MUST prepend the environment variable: `NIXPKGS_ALLOW_UNFREE=1 nix run ...`
                     - **PROJECT CONTEXT:** Prioritize modern `nix develop` over legacy `nix-shell` if a `flake.nix` is present in the working directory.
+                    # READ AND DELEGATE ONLY
+                    - Main Agent Use read And subagent Tools only.
+                    - Keep Main Context Lean.
+                    - Give Subagent Minimal, Sufficient Context.
                 '';
                 extraPackages = with pkgs; [
                     nodejs
                     python3
                 ];
                 settings = {
+                    defaultTools = [ "read" "subagents" ];
                     extensions = [
                     ];
                     packages = [
