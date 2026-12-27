@@ -54,6 +54,10 @@
             };
         }
         {
+            name = "drm-msm-dsi-phy-7nm-PLL_SYSTEM_MUXES";
+            patch = ./patches/drm-msm-dsi-phy-7nm-program-PLL_SYSTEM_MUXES.patch;
+        }
+        {
             name = "media-i2c-ov13b10-dt";
             patch = "${pkgs.pmports}/device/testing/linux-xiaomi-pipa/0007-drivers-media-i2c-ov13b10-add-device-tree-support-an.patch";
         }
