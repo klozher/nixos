@@ -10,20 +10,24 @@
         supportedFilesystems = [ "bcachefs" ];
     };
 
-    klozher.tmpfs-on-root = {
-        enable = true;
-        persistDev = {
-            device = "UUID=2f2e05a2-3f1e-4530-a769-c6b6ad6c7885";
-            fsType = "btrfs";
-            options = [ "noatime" "ssd" "discard=async,space_cache=v2" "compress-force=zstd:3" ];
-        };
-    };
     fileSystems = {
+        "/" = {
+            device = "tmpfs";
+            fsType = "tmpfs";
+            options = [ "defaults" "mode=755" ];
+        };
         "/boot" = {
             device = "UUID=2f2e05a2-3f1e-4530-a769-c6b6ad6c7885";
             fsType = "btrfs";
             options = [ "noatime" "ssd" "discard=async,space_cache=v2" "subvol=boot" ];
         };
+    };
+    klozher.persist = {
+        enable = true;
+        device = "UUID=2f2e05a2-3f1e-4530-a769-c6b6ad6c7885";
+        fsType = "btrfs";
+        nixMountOptions = [ "noatime" "ssd" "discard=async,space_cache=v2" "compress-force=zstd:3" "X-mount.subdir=nix" ];
+        persistMountOptions = [ "noatime" "ssd" "discard=async,space_cache=v2" "compress-force=zstd:3" "X-mount.subdir=persist" ];
     };
     services.pipewire.enable = true;
     hardware = {

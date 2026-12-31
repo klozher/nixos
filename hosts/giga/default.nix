@@ -1,16 +1,16 @@
-{ config, pkgs, lib, inputs, ... }:
+{self, config, pkgs, ...}:
 let
     kodi = pkgs.kodi-gbm.withPackages (pkgs: with pkgs; [
         jellyfin
     ]);
 in {
-    imports = [
+    imports = with self.nixosModules; [
         ./hardware.nix
         ./containers.nix
+        cn-settings
+        agenix
+        neovim
     ];
-    klozher.persist.enable = true;
-    klozher.agenix.enable = true;
-    klozher.neovim.enable = true;
 
     home-manager.users.sice = import ./home.nix;
     security.polkit.enable = true;

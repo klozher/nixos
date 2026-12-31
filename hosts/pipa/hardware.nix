@@ -245,20 +245,24 @@
     systemd.packages = [ pkgs.bootmac ];
 
     ## filesystems
-    klozher.tmpfs-on-root = {
-        enable = true;
-        persistDev = {
-            device = "/dev/disk/by-partlabel/userdata";
-            fsType = "f2fs";
-            options = [ "compress_algorithm=zstd:6" "compress_chksum" "atgc" "gc_merge" "lazytime" ];
-        };
-    };
     fileSystems = {
+        "/" = {
+            device = "tmpfs";
+            fsType = "tmpfs";
+            options = [ "defaults" "mode=755" ];
+        };
         "/boot" = {
             device = "PARTLABEL=cust";
             fsType = "vfat";
             options = [ "fmask=0077" "dmask=0077" ];
         };
+    };
+    klozher.persist = {
+        enable = true;
+        device = "/dev/disk/by-partlabel/userdata";
+        fsType = "f2fs";
+        nixMountOptions = [ "compress_algorithm=zstd:6" "compress_chksum" "atgc" "gc_merge" "lazytime" "X-mount.subdir=nix" ];
+        persistMountOptions = [ "compress_algorithm=zstd:6" "compress_chksum" "atgc" "gc_merge" "lazytime" "X-mount.subdir=persist" ];
     };
 
     #systemd.network = {

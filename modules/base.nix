@@ -1,12 +1,6 @@
-{ config, pkgs, lib, inputs, ... }:
-{
+{pkgs, lib, inputs, ... }: {
     nix.settings = {
         experimental-features = [ "nix-command" "flakes" ];
-        substituters = [
-            "https://mirrors.ustc.edu.cn/nix-channels/store?priority=30"
-            "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=31"
-            "https://cache.nixos.org?priority=40"
-        ];
         extra-substituters = [
             "https://nix-community.cachix.org?priority=41"
             #"https://cache.nixos-cuda.org?priority=42"
@@ -19,11 +13,6 @@
         ];
         flake-registry = "";
     };
-    nix.gc = {
-        automatic = true;
-        dates = "weekly";
-        options = "--delete-older-than 7d";
-    };
     nixpkgs.config.allowUnfree = true;
 
     nix.registry = lib.mapAttrs (name: value: { flake = value; }) inputs;
@@ -32,6 +21,19 @@
     in builtins.concatMap collectFlakeInputs (builtins.attrValues inputs);
 
     time.timeZone = "Asia/Shanghai";
+
+    services.openssh.enable = true;
+    services.openssh.startWhenNeeded = true;
+    services.openssh.settings.PasswordAuthentication = false;
+
+    #TODO:
+    services.resolved.enable = true;
+
+    networking.nftables.enable = true;
+
+    networking.firewall = {
+        allowedUDPPorts = [ 5353 ];
+    };
 
     users.mutableUsers = false;
     users.users.sice = {
@@ -49,28 +51,22 @@
         ];
     };
 
-    programs = {
-        nix-ld.enable = true;
-        git = {
+    programs.git.enable = true;
+    programs.nix-ld.enable = true;
+    programs.nh = {
+        enable = true;
+        clean = {
             enable = true;
+            dates = "daily";
+            extraArgs = "--keep-since 14d --keep 3 --optimise";
         };
     };
 
     environment.systemPackages = with pkgs; [
-        home-manager
-        lm_sensors
-        pciutils
-        usbutils
         eza
-        file
         unzip
-        nfs-utils
-        e2fsprogs
         unar
         lsof
-        atop
-        android-tools
-        binutils
     ];
 }
 

@@ -1,5 +1,4 @@
-{ config, pkgs, lib, inputs, ... }:
-{
+{self, inputs, config, pkgs, lib, ... }: {
     boot = {
         loader.timeout = 0;
         loader.systemd-boot.enable = true;
@@ -16,20 +15,24 @@
     };
 
     swapDevices = [ { device = "/dev/disk/by-uuid/8f2bb26d-df41-432d-a92f-82371b42932e"; } ];
-    klozher.tmpfs-on-root = {
-        enable = true;
-        persistDev = {
-            device = "UUID=ac89eaec-6741-45d0-be21-fefc89b36470";
-            fsType = "f2fs";
-            options = [ "compress_algorithm=zstd:6" "compress_chksum" "atgc" "gc_merge" "lazytime" ];
-        };
-    };
     fileSystems = {
+        "/" = {
+            device = "tmpfs";
+            fsType = "tmpfs";
+            options = [ "defaults" "mode=755" ];
+        };
         "/boot" = {
             device = "UUID=11B3-D212";
             fsType = "vfat";
             options = [ "fmask=0077" "dmask=0077" ];
         };
+    };
+    klozher.persist = {
+        enable = true;
+        device = "UUID=ac89eaec-6741-45d0-be21-fefc89b36470";
+        fsType = "f2fs";
+        nixMountOptions = [ "compress_algorithm=zstd:6" "compress_chksum" "atgc" "gc_merge" "lazytime" "X-mount.subdir=nix" ];
+        persistMountOptions = [ "compress_algorithm=zstd:6" "compress_chksum" "atgc" "gc_merge" "lazytime" "X-mount.subdir=persist" ];
     };
     services.xserver.videoDrivers = [ "nvidia" ];
     services.pipewire.enable = true;

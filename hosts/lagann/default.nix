@@ -1,13 +1,13 @@
-{ config, pkgs, lib, inputs, ... }:
+{self, ...}:
 {
-    imports = [ ./hardware.nix ];
-    klozher.persist.enable = true;
-    klozher.agenix.enable = true;
-    klozher.desktop.enable = true;
-    klozher.desktop.desktop = "hyprland";
-    klozher.neovim.enable = true;
-    klozher.obsidian.enable = true;
-    klozher.ai.enable = true;
+    imports = with self.nixosModules; [
+        ./hardware.nix
+        agenix
+        desktop-hyprland
+        neovim
+        obsidian
+        ai
+    ];
 
     home-manager.users.sice = import ./home.nix;
     services.displayManager.ly.enable = true;

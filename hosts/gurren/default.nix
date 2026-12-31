@@ -1,16 +1,15 @@
-{ config, pkgs, lib, inputs, ... }:
-{
-    imports = [
+{self, inputs, config, pkgs, lib, ... }: {
+    imports = with self.nixosModules; [
         ./hardware.nix
         inputs.nixpkgs-xr.nixosModules.nixpkgs-xr
+        cn-settings
+        ai
+        agenix
+        neovim-develop
+        obsidian
+        desktop-plasma
+        apps-hardware
     ];
-    klozher.persist.enable = true;
-    klozher.agenix.enable = true;
-    klozher.desktop.enable = true;
-    klozher.desktop.desktop = "plasma";
-    klozher.neovim.enable = true;
-    klozher.obsidian.enable = true;
-    klozher.ai.enable = true;
 
     home-manager.users.sice = import ./home.nix;
     boot.binfmt.emulatedSystems = [ "aarch64-linux" ];

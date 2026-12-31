@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, ... }:
+{...}:
 {
     system.stateVersion = "25.11";
     nixpkgs.config.permittedInsecurePackages = [

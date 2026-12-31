@@ -1,5 +1,4 @@
-{ config, pkgs, lib, inputs, ... }:
-{
+{self, inputs, config, pkgs, lib, ... }: {
     users.defaultUserShell = pkgs.zsh;
     programs.zsh = {
         enable = true;

@@ -1,11 +1,11 @@
-{ config, pkgs, lib, inputs, ... }:
+{self, ... }:
 {
-    imports = [ ./hardware.nix ];
-    klozher.persist.enable = true;
-    klozher.agenix.enable = true;
-    klozher.desktop.enable = true;
-    klozher.desktop.desktop = "plasma";
-    klozher.neovim.enable = true;
+    imports = with self.nixosModules; [
+        ./hardware.nix
+        agenix
+        desktop-plasma
+        neovim
+    ];
 
     home-manager.users.sice = import ./home.nix;
 }

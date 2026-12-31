@@ -1,14 +1,12 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, inputs, ... }:
 let
     cfg = config.klozher.persist;
     persistSetup = osConfig: hmConfig: let
-        hasPkg = (pkgName:
-            builtins.elem pkgName
-            (lib.lists.concatMap
-                (pkg: if pkg ? pname then [pkg.pname] else [(builtins.parseDrvName pkg.name).name])
-                ((osConfig.environment.systemPackages or []) ++ (hmConfig.home.packages or []))
-            )
-        );
+        installedPkgsSet = builtins.listToAttrs(map (pkg: {
+            name = lib.removeSuffix "-wrapped" (lib.getName pkg);
+            value = true;
+        }) ((osConfig.environment.systemPackages or []) ++ (hmConfig.home.packages or [])));
+        hasPkg = pkgName: installedPkgsSet ? ${pkgName};
         isOptOn = cfg: option:
             (lib.attrByPath option false cfg) == true ||
             (lib.attrByPath (option ++ ["enable"]) false cfg);
@@ -229,13 +227,41 @@ in {
     imports = [ inputs.impermanence.nixosModules.impermanence ];
     options.klozher.persist = {
         enable = lib.mkEnableOption "Enable Persistant Mount";
+        device = lib.mkOption {
+            type = lib.types.nonEmptyStr;
+            description = "Persist Device";
+        };
+        fsType = lib.mkOption {
+            type = lib.types.nonEmptyStr;
+            description = "Filesystem Type";
+        };
+        nixMountOptions = lib.mkOption {
+            type = lib.types.nonEmptyListOf lib.types.nonEmptyStr;
+            description = "/nix Mount Options";
+        };
+        persistMountOptions = lib.mkOption {
+            type = lib.types.nonEmptyListOf lib.types.nonEmptyStr;
+            description = "persist Mount Options";
+        };
         persistPath = lib.mkOption {
-            type = lib.types.str;
+            type = lib.types.nonEmptyStr;
             default = "/persist";
-            description = "location to store persist data";
+            description = "Location to store persist data";
         };
     };
     config = lib.mkIf cfg.enable {
+        fileSystems = {
+            "/nix" = {
+                inherit (cfg) device fsType;
+                options = cfg.nixMountOptions;
+            };
+            "${cfg.persistPath}" = {
+                inherit (cfg) device fsType;
+                options = cfg.persistMountOptions;
+                neededForBoot = true;
+            };
+        };
+
         environment.persistence."${cfg.persistPath}" = {
             enable = true;
             hideMounts = true;

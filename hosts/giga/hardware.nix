@@ -14,15 +14,12 @@
     };
 
     swapDevices = [ { device = "/dev/disk/by-uuid/af399dbc-bc72-4c13-882d-6a00f0270925"; } ];
-    klozher.tmpfs-on-root = {
-        enable = true;
-        persistDev = {
-            device = "UUID=eb03b3d0-f583-4ada-a443-599351936f17";
-            fsType = "f2fs";
-            options = [ "compress_algorithm=zstd:6" "compress_chksum" "atgc" "gc_merge" "lazytime" ];
-        };
-    };
     fileSystems = {
+        "/" = {
+            device = "tmpfs";
+            fsType = "tmpfs";
+            options = [ "defaults" "mode=755" ];
+        };
         "/boot" = {
             device = "UUID=3202-7389";
             fsType = "vfat";
@@ -40,6 +37,13 @@
             options = [ "subvol=@" ] ++
                       [ "noatime" "compress-force=zstd" ];
         };
+    };
+    klozher.persist = {
+        enable = true;
+        device = "UUID=eb03b3d0-f583-4ada-a443-599351936f17";
+        fsType = "f2fs";
+        nixMountOptions = [ "compress_algorithm=zstd:6" "compress_chksum" "atgc" "gc_merge" "lazytime" "X-mount.subdir=nix" ];
+        persistMountOptions = [ "compress_algorithm=zstd:6" "compress_chksum" "atgc" "gc_merge" "lazytime" "X-mount.subdir=persist" ];
     };
     hardware = {
         firmware = [ pkgs.linux-firmware ];

@@ -1,13 +1,14 @@
-{ config, pkgs, lib, inputs, ... }:
+{self, pkgs, ...}:
 {
-    imports = [ ./hardware.nix ];
-    klozher.persist.enable = true;
-    klozher.agenix.enable = true;
-    klozher.desktop.enable = true;
-    klozher.desktop.desktop = "gnome";
-    klozher.neovim.enable = true;
-    klozher.obsidian.enable = true;
-    klozher.ai.enable = true;
+    imports = with self.nixosModules; [
+        ./hardware.nix
+        cn-settings
+        agenix
+        desktop-gnome
+        neovim
+        obsidian
+        ai
+    ];
 
     home-manager.users.sice = import ./home.nix;
     virtualisation.waydroid.enable = true;
