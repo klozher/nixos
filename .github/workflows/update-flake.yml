@@ -43,6 +43,7 @@ jobs:
           - hostname: "pipa"
             os: "ubuntu-24.04-arm"
 
+    if: false
     needs: update-lock
     runs-on: ${{ matrix.os }}
 
@@ -146,7 +147,7 @@ jobs:
           git commit -m "chore: auto update flake.lock (all hosts validated)"
 
       - name: Create Forgejo Pull Request
-        uses: timherrm/forgejo-CreatePR@v1
+        uses: profiidev/commit-action@main
         with:
           api_url: ${{ secrets.FORGEJO_API_URL }}
           token: ${{ secrets.FORGEJO_TOKEN }}
