@@ -4,7 +4,6 @@
         ./hardware.nix
         agenix
         desktop-hyprland
-        neovim
         obsidian
         ai
     ];

@@ -4,7 +4,7 @@
         ./hardware.nix
         agenix
         desktop-plasma
-        neovim
+        neovim-develop
     ];
 
     home-manager.users.sice = import ./home.nix;
