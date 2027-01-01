@@ -43,7 +43,6 @@ jobs:
           - hostname: "pipa"
             os: "ubuntu-24.04-arm"
 
-    if: false
     needs: update-lock
     runs-on: ${{ matrix.os }}
 
@@ -129,7 +128,7 @@ jobs:
           CACHIX_AUTH_TOKEN: "${{ secrets.CACHIX_AUTH_TOKEN }}"
 
   create-pr:
-    needs: update-lock
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -140,20 +139,13 @@ jobs:
         with:
           name: updated-flake-lock
 
-      - name: Commit to new branch
-        run: |
-          git branch auto-update-flake
-          git add flake.lock
-          git commit -m "chore: auto update flake.lock (all hosts validated)"
-
-      - name: Create Forgejo Pull Request
-        uses: profiidev/commit-action@main
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v8
         with:
-          api_url: ${{ secrets.FORGEJO_API_URL }}
-          token: ${{ secrets.FORGEJO_TOKEN }}
-          repository: "klozher/nixos"
-          base: "main"
-          head: "auto-update-flake"
+          token: ${{ secrets.GITHUB_TOKEN }}
+          delete-branch: true
+          branch: "auto-update-flake"
+          commit-message: "chore: auto update flake.lock (all hosts validated)"
           title: "chore: auto update flake.lock"
           body: |
             This is an automated PR to update `flake.lock`.
