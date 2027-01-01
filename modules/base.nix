@@ -1,4 +1,4 @@
-{pkgs, lib, inputs, ... }: {
+{self, inputs, config, lib, pkgs, ... }: {
     nix.settings = {
         experimental-features = [ "nix-command" "flakes" ];
         extra-substituters = [
@@ -68,5 +68,7 @@
         unar
         lsof
     ];
+
+    environment.etc."nixos-current".source = self;
 }
 
