@@ -20,6 +20,7 @@
             ".local/share/applications"
             "projects"
             "containers"
+            ".config/nixos"
         ];
     };
 }
