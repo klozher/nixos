@@ -3,6 +3,13 @@
     imports = [
         ./_base.nix
     ];
+    klozher.persist = {
+        homeFiles = [
+            ".config/yakuakerc"
+            ".config/kwinoutputconfig.json"
+            ".local/share/user-places.xbel"
+        ];
+    };
     services.displayManager = {
         enable = true;
         plasma-login-manager.enable = true;

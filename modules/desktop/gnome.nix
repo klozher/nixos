@@ -1,5 +1,10 @@
 {pkgs, ...}:
 {
+    klozher.persist = {
+        homeFiles = [
+            ".config/gnome-initial-setup-done"
+        ];
+    };
     services = {
         displayManager = {
             enable = true;

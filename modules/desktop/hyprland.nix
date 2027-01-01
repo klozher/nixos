@@ -1,4 +1,13 @@
 {pkgs, ... }: {
+    klozher.persist = {
+        systemDirs = [
+            "/etc/ly"
+        ];
+        homeDirs = [
+            ".config/hypr"
+            ".config/niri"
+        ];
+    };
     services.displayManager = {
         ly = {
             enable = true;

@@ -1,5 +1,8 @@
 {pkgs, ...}:
 {
+    klozher.persist = {
+        homeDirs = [".config/fcitx5"];
+    };
     fonts.packages = [ pkgs.nerd-fonts.symbols-only ];
     networking.networkmanager.enable = true;
     environment.systemPackages = with pkgs; [
