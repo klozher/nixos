@@ -9,7 +9,6 @@ in {
         ./containers.nix
         cn-settings
         agenix
-        neovim
     ];
 
     home-manager.users.sice = import ./home.nix;

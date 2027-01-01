@@ -5,8 +5,8 @@
         cn-settings
         agenix
         desktop-gnome
-        neovim
         obsidian
+        neovim-develop
         ai
     ];
 

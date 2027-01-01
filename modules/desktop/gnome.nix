@@ -1,5 +1,6 @@
 {pkgs, ...}:
 {
+    imports = [ ./_base.nix ];
     klozher.persist = {
         homeFiles = [
             ".config/gnome-initial-setup-done"
