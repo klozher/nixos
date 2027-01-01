@@ -139,13 +139,20 @@ jobs:
         with:
           name: updated-flake-lock
 
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v8
+      - name: Commit to new branch
+        run: |
+          git branch auto-update-flake
+          git add flake.lock
+          git commit -m "chore: auto update flake.lock (all hosts validated)"
+
+      - name: Create Forgejo Pull Request
+        uses: timherrm/forgejo-CreatePR@v1
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          delete-branch: true
-          branch: "auto-update-flake"
-          commit-message: "chore: auto update flake.lock (all hosts validated)"
+          api_url: ${{ secrets.FORGEJO_API_URL }}
+          token: ${{ secrets.FORGEJO_TOKEN }}
+          repository: "klozher/nixos"
+          base: "main"
+          head: "auto-update-flake"
           title: "chore: auto update flake.lock"
           body: |
             This is an automated PR to update `flake.lock`.
