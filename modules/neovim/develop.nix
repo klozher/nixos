@@ -28,6 +28,9 @@
             rainbow-delimiters.enable = true;
             grug-far.enable = true;
         };
+        extraPackages = [
+            pkgs.ast-grep
+        ];
     };
 }
 
